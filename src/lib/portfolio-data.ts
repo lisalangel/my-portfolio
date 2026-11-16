@@ -9,6 +9,159 @@ export type LibraryItem = {
 
 export const prompts: LibraryItem[] = [
   {
+    title: "Dependency critical path and blast radius",
+    summary: "Map cross-team dependencies, find the critical path, and see what breaks if one slips.",
+    category: "TPM Operations & Execution",
+    tags: ["Dependencies", "Critical path"],
+    status: "Available",
+    prompt:
+      "Act as a senior Technical Program Manager. Using the program plan, tickets, docs, and meeting notes I share, build a cross-team dependency map.\n\nFor each dependency, list:\n- Provider team and consumer team\n- What is being delivered (API, service, data, decision, approval)\n- Committed date and confidence (high / medium / low)\n- Whether it sits on the critical path\n\nThen:\n1. Identify the critical path to launch and the total slack on it.\n2. For the three riskiest dependencies, describe the blast radius if each slips by 1 week and by 4 weeks: which milestones move, which teams are blocked, and what customer or business impact follows.\n3. Flag dependencies with no clear owner, no written commitment, or circular relationships.\n4. Recommend mitigations: decoupling options, mocks or stubs, parallel workstreams, or scope changes.\n\nPresent the output as a table followed by a short executive summary.",
+  },
+  {
+    title: "Red-to-green recovery plan",
+    summary: "Turn a slipping program into a credible recovery plan with explicit scope cut lines.",
+    category: "TPM Operations & Execution",
+    tags: ["Recovery", "Scope"],
+    status: "Available",
+    prompt:
+      "My program is red. Help me build a credible recovery plan.\n\nContext I will provide: current scope, original timeline, team capacity, known blockers, and stakeholder expectations.\n\n1. Diagnose the root causes of the slip. Separate symptoms (missed dates) from causes (unclear requirements, under-staffing, dependency failures, technical debt).\n2. Re-estimate remaining work with ranges, not single dates.\n3. Propose three recovery options:\n   - Hold the date: what scope must be cut\n   - Hold the scope: what date is realistic\n   - Hybrid: phased delivery with an MVP cut line\n4. For each option, list trade-offs, risks, required decisions, and who must approve.\n5. Draw an explicit scope cut line: must-have, should-have, deferred. Justify each placement by customer impact.\n6. Define the leading indicators that will tell us within two weeks whether recovery is working.\n\nEnd with a one-paragraph recommendation I can bring to leadership.",
+  },
+  {
+    title: "Operational cutover runbook",
+    summary: "Plan a production cutover or migration with go/no-go criteria and rollback steps.",
+    category: "TPM Operations & Execution",
+    tags: ["Cutover", "Migration", "Launch"],
+    status: "Available",
+    prompt:
+      "Act as a TPM preparing a production cutover. Using the system details I provide, create a cutover runbook.\n\nInclude:\n- Pre-cutover checklist (freeze windows, backups, data validation, access, comms sent)\n- Go/no-go criteria with an owner for each\n- Step-by-step timeline with time stamps, owners, and expected duration\n- Verification checks after each major step\n- Rollback triggers: the specific signals that mean we stop\n- Rollback procedure and the point of no return\n- Communication plan: who is told what, when, and through which channel\n- War room roles: incident commander, scribe, technical leads, stakeholder liaison\n- Post-cutover monitoring window and hypercare plan\n\nCall out anything I have not told you that a cutover of this type usually needs.",
+  },
+  {
+    title: "Executive escalation brief",
+    summary: "Write a crisp escalation that gets a decision instead of a long thread.",
+    category: "TPM Operations & Execution",
+    tags: ["Escalation", "Executive communication"],
+    status: "Available",
+    prompt:
+      "Help me write an executive escalation.\n\nUsing the situation I describe, draft a brief with this structure:\n- The ask: the specific decision or help needed, in one sentence\n- Deadline: when the decision is needed and why\n- Context: three to five sentences, no history lesson\n- Options: two or three options with impact, cost, and risk for each\n- My recommendation and why\n- What happens if no decision is made\n- Who has already been consulted and where they stand\n\nKeep it under 250 words. Remove blame and emotional language. Make it readable on a phone in under two minutes.\n\nThen tell me what an executive is most likely to push back on, and how to answer.",
+  },
+  {
+    title: "Technical risk register",
+    summary: "Build a living risk register with likelihood, impact, owners, and triggers.",
+    category: "TPM Operations & Execution",
+    tags: ["Technical risk", "Risk management"],
+    status: "Available",
+    prompt:
+      "Act as a senior TPM. Review the design docs, architecture notes, tickets, and discussions I share and build a technical risk register.\n\nFor each risk include:\n- Description, written as cause → event → impact\n- Category (architecture, scalability, security, data, dependency, staffing, vendor, compliance)\n- Likelihood and impact (1-5) and a combined score\n- Early warning trigger: the signal that this risk is becoming real\n- Mitigation plan and contingency plan\n- Owner and review date\n\nSort by score. Highlight the top five and any risks that nobody currently owns. Point out risks that are discussed often but never written down.",
+  },
+  {
+    title: "Launch readiness review",
+    summary: "Check whether a launch is actually ready across engineering, ops, support, and legal.",
+    category: "TPM Operations & Execution",
+    tags: ["Launch", "Readiness"],
+    status: "Available",
+    prompt:
+      "Run a launch readiness review for the program I describe.\n\nAssess readiness across:\n- Engineering: feature completeness, test coverage, known bugs, performance\n- Reliability: monitoring, alerting, dashboards, on-call, runbooks, capacity\n- Security and privacy reviews\n- Legal, compliance, and accessibility\n- Support: documentation, training, escalation paths\n- Go-to-market: messaging, enablement, customer communication\n- Rollout plan: feature flags, staged rollout, rollback\n\nRate each area green, yellow, or red with evidence. List the blockers that must be resolved before launch and the items that can safely follow. Finish with a go, go-with-conditions, or no-go recommendation.",
+  },
+  {
+    title: "Critical path schedule stress test",
+    summary: "Pressure-test a schedule for hidden optimism, buffer gaps, and unrealistic overlaps.",
+    category: "TPM Operations & Execution",
+    tags: ["Schedule", "Planning"],
+    status: "Available",
+    prompt:
+      "Stress-test this program schedule.\n\n1. Identify tasks with no buffer, unrealistic durations, or estimates that look like best case.\n2. Find resource conflicts where the same people or teams are double-booked.\n3. Flag holidays, freeze periods, and review cycles that the plan ignores.\n4. Identify work that is sequenced but could run in parallel, and work running in parallel that actually depends on each other.\n5. Estimate a realistic P50 and P90 completion date and explain the gap.\n6. Recommend where to add buffer and what to de-risk first.\n\nBe direct. Assume the plan is optimistic until proven otherwise.",
+  },
+  {
+    title: "Program status that tells the truth",
+    summary: "Write a status update that shows real risk, not watermelon green.",
+    category: "TPM Operations & Execution",
+    tags: ["Status reporting", "Executive updates"],
+    status: "Available",
+    prompt:
+      "Help me write a program status update that is honest and useful.\n\nUsing my notes, produce:\n- Overall status (green / yellow / red) with a one-line reason\n- What changed since last update\n- Progress against milestones, with dates that moved called out explicitly\n- Top three risks and what we are doing about them\n- Decisions needed and from whom, with dates\n- Asks for help\n\nCheck my draft for 'watermelon' reporting: green on the outside, red on the inside. If the evidence does not support the color I picked, tell me and suggest the right one.",
+  },
+  {
+    title: "Incident and postmortem facilitator",
+    summary: "Run a blameless postmortem that produces real follow-through.",
+    category: "TPM Operations & Execution",
+    tags: ["Incidents", "Postmortem"],
+    status: "Available",
+    prompt:
+      "Act as a postmortem facilitator. Using the incident timeline, chat logs, and notes I provide:\n\n1. Build a clean timeline: detection, escalation, mitigation, resolution.\n2. Measure time to detect, time to mitigate, and time to resolve.\n3. Identify contributing factors across technology, process, and communication. Keep it blameless.\n4. Separate the trigger from the underlying causes.\n5. Identify what went well and should be kept.\n6. Propose action items that are specific, owned, and dated. Mark which ones prevent recurrence and which only reduce impact.\n7. Flag repeat patterns from previous incidents if I share them.\n\nProduce a postmortem document and a three-sentence executive summary.",
+  },
+  {
+    title: "Program kickoff charter",
+    summary: "Turn a fuzzy initiative into a clear charter with scope, owners, and success measures.",
+    category: "TPM Operations & Execution",
+    tags: ["Kickoff", "Planning"],
+    status: "Available",
+    prompt:
+      "Help me write a program charter from the information I share.\n\nInclude:\n- Problem statement and why now\n- Goals and explicit non-goals\n- Success metrics with baselines and targets\n- Scope: in, out, and open questions\n- Stakeholders and a RACI for major decisions\n- Key milestones and the critical dependencies behind them\n- Known risks and assumptions\n- Operating rhythm: meetings, status cadence, decision forums\n\nList the questions I need answered before kickoff, and the people most likely to disagree with this charter.",
+  },
+  {
+    title: "Decision log and RACI builder",
+    summary: "Capture who decides what, and stop re-litigating settled decisions.",
+    category: "TPM Operations & Execution",
+    tags: ["Decisions", "RACI"],
+    status: "Available",
+    prompt:
+      "Review the meeting notes, documents, and chat threads I share.\n\n1. Extract every decision made: what was decided, who decided, when, and the rationale.\n2. Identify decisions that are still open, have been reopened, or were made without the right people.\n3. Build a RACI for the program's recurring decision types (scope, architecture, launch, staffing, budget).\n4. Flag places where more than one person believes they are accountable, or where nobody is.\n\nOutput a decision log table, a RACI table, and a short list of decisions that need to be confirmed in writing.",
+  },
+  {
+    title: "Cross-team alignment map",
+    summary: "See where teams disagree on priorities, dates, or definitions of done.",
+    category: "TPM Operations & Execution",
+    tags: ["Alignment", "Stakeholders"],
+    status: "Available",
+    prompt:
+      "I am running a program across several teams. Using their roadmaps, planning docs, and meeting notes:\n\n1. Compare each team's stated priorities, dates, and definition of done for our shared work.\n2. Identify conflicts: competing priorities, mismatched dates, different interpretations of the same requirement.\n3. Identify incentives that pull teams in different directions.\n4. For each conflict, suggest the conversation needed, who should be in it, and the decision that would resolve it.\n\nPresent this as a misalignment table ranked by impact on delivery.",
+  },
+  {
+    title: "Capacity and staffing reality check",
+    summary: "Compare committed work to real team capacity before the plan breaks.",
+    category: "TPM Operations & Execution",
+    tags: ["Capacity", "Planning"],
+    status: "Available",
+    prompt:
+      "Compare the work committed for this quarter against the team capacity I describe.\n\n1. Calculate available capacity after on-call, meetings, support, time off, and unplanned work.\n2. Compare it to the estimated committed work.\n3. Identify the overcommitment gap in weeks of effort.\n4. Show which commitments are most likely to slip first.\n5. Recommend options: descoping, sequencing, borrowing capacity, or hiring, with trade-offs.\n\nGive me a short script for explaining the gap to leadership without sounding like I'm making excuses.",
+  },
+  {
+    title: "Vendor and third-party dependency review",
+    summary: "Find the risk hiding in external vendors, contracts, and SLAs.",
+    category: "TPM Operations & Execution",
+    tags: ["Vendors", "Dependencies"],
+    status: "Available",
+    prompt:
+      "Review the external vendors and third-party services my program depends on.\n\nFor each one, assess:\n- What we rely on them for and whether it is on the critical path\n- Contracted SLAs versus what we actually need\n- Lead times for changes, procurement, or legal review\n- Single points of failure and exit options\n- Security, privacy, and compliance exposure\n- Communication channel and escalation contact\n\nRank vendors by risk and recommend mitigations, including what to negotiate or confirm in writing.",
+  },
+  {
+    title: "Rollout and rollback strategy",
+    summary: "Design a staged rollout with clear metrics for when to proceed or pull back.",
+    category: "TPM Operations & Execution",
+    tags: ["Rollout", "Launch"],
+    status: "Available",
+    prompt:
+      "Design a staged rollout plan for the feature or system I describe.\n\nInclude:\n- Rollout stages (internal, beta, percentage ramps, regions, full) and the duration of each\n- Entry and exit criteria for every stage, based on metrics\n- Guardrail metrics that trigger an automatic pause\n- Rollback approach and expected time to roll back\n- Data migration or backward-compatibility concerns\n- Who approves moving between stages\n- Customer and internal communication at each stage\n\nPoint out the stage most likely to reveal problems and how to prepare for it.",
+  },
+  {
+    title: "Technical debt trade-off brief",
+    summary: "Make the case for tech debt work in terms leadership will fund.",
+    category: "TPM Operations & Execution",
+    tags: ["Technical debt", "Prioritization"],
+    status: "Available",
+    prompt:
+      "Help me make the case for addressing technical debt.\n\nUsing the engineering details I provide:\n1. Describe the debt in plain language a non-engineer can follow.\n2. Quantify its cost today: incidents, slower delivery, on-call load, blocked features.\n3. Estimate the cost of doing nothing for the next two to four quarters.\n4. Propose two or three options with effort, risk, and expected payoff.\n5. Recommend how to sequence the work alongside feature delivery.\n\nWrite it as a one-page brief for a product and engineering leadership review.",
+  },
+  {
+    title: "Program retrospective",
+    summary: "Look back at a program and pull out lessons you will actually reuse.",
+    category: "TPM Operations & Execution",
+    tags: ["Retrospective", "Continuous improvement"],
+    status: "Available",
+    prompt:
+      "Run a program retrospective using the plan, status updates, decisions, and incidents I share.\n\nAnalyze:\n- Planned versus actual timeline and scope, and why they differ\n- Estimates that were most wrong and the pattern behind them\n- Dependencies and decisions that caused the most delay\n- Practices that worked and should be repeated\n- Communication gaps and where stakeholders were surprised\n\nProduce five specific lessons, each with a concrete change to make on the next program.",
+  },
+  {
     title: "Weekly impact report",
     summary: "Summarize accomplishments, decisions, mitigated risks, and strategic contributions.",
     category: "Weekly planning",
@@ -52,15 +205,6 @@ export const prompts: LibraryItem[] = [
     status: "Available",
     prompt:
       "Review my meetings, emails, chats, and collaborative work over the last 30 days.\n\nIdentify:\n- Key stakeholders I interact with most frequently\n- Relationships that appear strong\n- Relationships that may need more engagement\n- Opportunities to expand influence\n- Opportunities to improve alignment\n\nProvide recommended actions for the next 2 weeks.",
-  },
-  {
-    title: "Meeting effectiveness review",
-    summary: "Assess meeting impact, open actions, and opportunities to reclaim time.",
-    category: "Weekly planning",
-    tags: ["Meetings", "Productivity"],
-    status: "Available",
-    prompt:
-      "Review all meetings from the past 2 weeks.\n\nIdentify:\n- Meetings where I had the greatest impact\n- Meetings where I primarily consumed information\n- Recurring themes and risks\n- Action items that remain open\n- Opportunities to improve meeting effectiveness\n\nRecommend meetings that could be shortened, delegated, or eliminated.",
   },
   {
     title: "TPM health check",
@@ -179,15 +323,6 @@ export const prompts: LibraryItem[] = [
     status: "Available",
     prompt:
       "Review my meetings, chats, emails, and documents.\n\nIdentify:\n\n- Decisions made\n- Decisions delayed\n- Decisions lacking ownership\n- Decisions lacking data\n\nHighlight bottlenecks and decision-making patterns.\n\nRecommend actions to improve organizational decision velocity.",
-  },
-  {
-    title: "What is consuming my time?",
-    summary: "Estimate time distribution and reduce low-leverage activities.",
-    category: "Weekly planning",
-    tags: ["Time allocation", "Strategy"],
-    status: "Available",
-    prompt:
-      "Review my work from the past 2 weeks.\n\nCategorize activities into:\n\n- Strategy\n- Planning\n- Execution\n- Stakeholder management\n- Operational work\n- Administrative work\n- Firefighting\n\nEstimate my time distribution.\n\nRecommend how I can increase strategic work and reduce low-leverage activities.",
   },
   {
     title: "Stakeholder power map",
