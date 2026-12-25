@@ -40,7 +40,7 @@ function PromptLibraryPage() {
             </span>
           </>
         }
-        description="Some of my favorite professional superpower prompts for Microsoft 365 Copilot, from weekly impact and leadership growth to the questions that make requirements meetings better."
+        description="These are the prompts I use in my own work as a TPM. Each one is designed to get a faster, sharper answer from AI on the problems that slow programs down."
       />
       <section>
         <div className="mx-auto max-w-7xl px-5 pb-24 lg:px-8">

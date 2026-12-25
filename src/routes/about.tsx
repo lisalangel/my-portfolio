@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 
 import portraitUrl from "@/assets/lisa-portrait.jpg";
+import writingPortraitUrl from "@/assets/portrait/front.webp";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -63,12 +66,18 @@ function AboutPage() {
       <section>
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[.55fr_1.45fr] md:py-24 lg:px-8">
           <div className="md:sticky md:top-28 md:self-start">
-            <div className="relative mx-auto aspect-square w-full max-w-sm">
+            <div className="relative mx-auto aspect-square w-[calc(100%_-_4rem)] max-w-sm md:w-full">
               <div aria-hidden="true" className="ring-layer -inset-3 opacity-25" />
-              <div aria-hidden="true" className="ring-layer -inset-8 translate-x-3 translate-y-2 opacity-10" />
+              <div
+                aria-hidden="true"
+                className="ring-layer -inset-8 translate-x-3 translate-y-2 opacity-10"
+              />
               <img
                 src={portraitUrl}
                 alt="Lisa Langel, Senior Technical Program Manager"
+                width={384}
+                height={384}
+                fetchPriority="high"
                 className="relative h-full w-full rounded-full object-cover object-center"
               />
             </div>
@@ -100,26 +109,64 @@ function AboutPage() {
                 interesting? That’s my specialty.
               </p>
               <p>
-                I’m excited about AI and all the possibilities it opens up for how we work and
-                what we can build. I am always learning and love experimenting with new ideas,
-                challenging the way things have always been done, and finding smarter, simpler
-                ways to get things done.
-              </p>
-              <p className="border-l-2 border-primary pl-6 text-foreground">
-                I started my own Substack,{" "}
-                <a
-                  href="https://lisasd.substack.com/?utm_campaign=profile_chips"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-primary-ink underline underline-offset-4 hover:text-primary"
-                >
-                  Work in Progress
-                </a>
-                , as a place to share what I’m learning, experimenting with, and figuring out along
-                the way. A little curiosity, a few lessons learned, and
-                hopefully some ideas worth sharing.
+                I’m excited about AI and all the possibilities it opens up for how we work and what
+                we can build. I am always learning and love experimenting with new ideas,
+                challenging the way things have always been done, and finding smarter, simpler ways
+                to get things done.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="substack-heading" className="px-5 pb-16 md:pb-24 lg:px-8">
+        <div className="mx-auto grid max-w-7xl overflow-hidden border border-border bg-surface md:grid-cols-[.8fr_1.2fr]">
+          <div className="relative flex items-center justify-center border-b border-border bg-secondary px-6 py-8 md:border-b-0 md:border-r md:py-12">
+            <div className="w-full max-w-sm">
+              <p className="mb-4 text-center font-mono text-xs uppercase tracking-widest text-primary-ink">
+                Curiosity, in public
+              </p>
+              <img
+                src={writingPortraitUrl}
+                alt="Lisa in a mustard sweater holding a laptop"
+                width={480}
+                height={360}
+                loading="lazy"
+                className="aspect-[4/3] w-full object-contain"
+              />
+              <p className="text-center font-script text-3xl font-semibold text-primary-ink">
+                Always a work in progress.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-col items-start justify-center px-6 py-10 sm:px-10 md:py-14 lg:px-14">
+            <p className="font-mono text-xs uppercase tracking-widest text-primary-ink">
+              My writing on Substack
+            </p>
+            <h2
+              id="substack-heading"
+              className="mt-4 font-display text-4xl font-semibold leading-tight md:text-5xl"
+            >
+              Work in <span className="font-script text-[1.18em] text-primary">Progress</span>
+            </h2>
+            <p className="mt-5 max-w-xl leading-7 text-muted-foreground">
+              I started my own Substack, Work in Progress, as a place to share what I’m learning,
+              experimenting with, and figuring out along the way. A little curiosity, a few lessons
+              learned, and hopefully some ideas worth sharing.
+            </p>
+            <Button
+              asChild
+              size="lg"
+              className="mt-7 rounded-sm bg-foreground text-background shadow-none hover:bg-foreground/90"
+            >
+              <a
+                href="https://lisasd.substack.com/?utm_campaign=profile_chips"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read Work in Progress <ArrowUpRight aria-hidden="true" />
+              </a>
+            </Button>
           </div>
         </div>
       </section>
